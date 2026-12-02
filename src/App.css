@@ -1180,3 +1180,356 @@
     min-height: 440px;
   }
 }
+
+/* MVP Interactive Extensions (reusing existing tokens) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.rb-account-wrap {
+  position: relative;
+}
+
+.rb-account-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: #ffffff;
+  border: 1px solid var(--border-hair);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 80;
+}
+
+.rb-account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--surface-container);
+}
+
+.rb-account-info strong {
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.rb-account-info small {
+  font-size: 12px;
+  color: var(--slate-muted);
+  word-break: break-all;
+}
+
+.rb-role-badge,
+.rb-room-locked-badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #eef2ff;
+  color: var(--navy);
+}
+
+.rb-room-locked-badge {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.rb-mobile-nav {
+  display: none;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-hair);
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .rb-mobile-nav {
+    display: flex;
+  }
+}
+
+.rb-date-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rb-date-input {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hair);
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rb-table-card {
+  overflow-x: auto;
+}
+
+.rb-table-state {
+  padding: 28px;
+  text-align: center;
+  color: var(--slate);
+  font-size: 14px;
+}
+
+.rb-slot-book-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 1px dashed var(--border-hair);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--slate-muted);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.rb-slot-book-btn:hover {
+  background: var(--surface-low);
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.rb-slot-cancel-btn {
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rb-chip-danger {
+  border-color: rgba(185, 28, 28, 0.35);
+  color: #b91c1c;
+}
+
+.rb-chip-danger:hover {
+  background: #fef2f2;
+}
+
+.rb-my-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rb-my-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-hair);
+  background: #ffffff;
+}
+
+.rb-my-item.muted {
+  background: var(--surface-low);
+}
+
+.rb-my-item h4 {
+  margin: 6px 0 4px;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.rb-my-item p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--slate);
+}
+
+.rb-my-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--slate-muted);
+}
+
+.rb-cancel-reason {
+  margin-top: 6px !important;
+  color: #b91c1c !important;
+}
+
+/* Modals */
+.rb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.rb-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.rb-modal-wide {
+  max-width: 600px;
+}
+
+.rb-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rb-modal-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+
+.rb-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hair);
+  background: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.rb-modal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rb-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rb-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.rb-field input,
+.rb-field select {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hair);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--navy);
+  background: #ffffff;
+}
+
+.rb-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--navy);
+}
+
+.rb-form-error {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.rb-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.rb-admin-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--surface-container);
+}
+
+.rb-admin-room-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-low);
+}
+
+.rb-admin-room-row strong {
+  display: block;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.rb-admin-room-row small {
+  font-size: 12.5px;
+  color: var(--slate-muted);
+}
+
+.rb-modal-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

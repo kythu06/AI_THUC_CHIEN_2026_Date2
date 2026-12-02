@@ -1,52 +1,41 @@
-export const rooms = [
-  { id: "a", name: "Phòng A", capacity: 6, location: "Tầng 2" },
-  { id: "b", name: "Phòng B", capacity: 10, location: "Tầng 2" },
-  { id: "c", name: "Phòng C", capacity: 4, location: "Tầng 3" },
-];
-// Mẫu cố định, không phải kết quả từ API hay lịch đã lưu.
-export const bookings = [
-  { room: "a", hour: 9, title: "Học nhóm React", color: "mint" },
-  { room: "a", hour: 11, title: "Lên ý tưởng", color: "violet" },
-  { room: "b", hour: 10, title: "Team meeting", color: "blue" },
-  { room: "c", hour: 8, title: "Ôn tập cá nhân", color: "sand" },
-];
+// Chỉ giữ nội dung mô tả chức năng và học liệu tĩnh; danh sách phòng và lịch thật lấy từ Supabase Cloud.
 export const features = [
   {
     icon: "▦",
     title: "Khám phá phòng học",
     description: "Xem sức chứa và vị trí để chọn không gian phù hợp với nhóm.",
-    rule: "Có minh họa thông tin phòng",
+    rule: "Đồng bộ danh sách phòng thật từ PostgreSQL",
   },
   {
     icon: "◷",
     title: "Xem lịch theo phòng",
-    description: "Quan sát lịch trong ngày, lọc theo phòng để lên kế hoạch.",
-    rule: "Có giao diện và bộ lọc dữ liệu mẫu",
+    description: "Quan sát lịch trong ngày (07:00–21:00), lọc theo phòng để lên kế hoạch.",
+    rule: "Múi giờ Asia/Ho_Chi_Minh · Bảo vệ danh tính",
   },
   {
     icon: "+",
     title: "Đặt phòng theo giờ",
     description:
-      "Chọn phòng, thời gian và mục đích cho buổi học hoặc cuộc họp.",
-    rule: "Dự kiến · Kiểm tra dữ liệu trước khi lưu",
+      "Chọn phòng, ngày, khung giờ tròn 1h+ và mục đích cho buổi học hoặc cuộc họp.",
+    rule: "Xác nhận ngay · Kiểm tra dữ liệu trên server",
   },
   {
     icon: "⇄",
     title: "Ngăn lịch chồng chéo",
     description: "Từ chối khi thời gian đặt trùng với lịch đang hoạt động.",
-    rule: "Dự kiến · Hai lịch liền kề được phép",
+    rule: "PostgreSQL EXCLUDE [start, end) · Liền kề được phép",
   },
   {
     icon: "◎",
     title: "Quản lý lịch của tôi",
     description: "Xem lại các lịch đã đặt và hủy khi kế hoạch thay đổi.",
-    rule: "Dự kiến · Chỉ chủ lịch mới được hủy",
+    rule: "Soft-delete cancelled · Chỉ chủ lịch hoặc Admin được hủy",
   },
   {
     icon: "◇",
     title: "Lưu lịch đặt phòng",
     description: "Kết nối dữ liệu để lịch vẫn còn khi quay lại ứng dụng.",
-    rule: "Dự kiến · API và database thật",
+    rule: "Supabase Auth + PostgreSQL + Edge Functions",
   },
 ];
 export const prompts = [
